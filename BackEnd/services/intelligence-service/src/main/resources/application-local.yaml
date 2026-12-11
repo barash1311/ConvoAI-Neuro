@@ -1,0 +1,12 @@
+spring:
+  config:
+    activate:
+      on-profile: local
+
+app:
+  security:
+    public-endpoints-enabled: true
+
+logging:
+  level:
+    com.convoai.neuro: INFO

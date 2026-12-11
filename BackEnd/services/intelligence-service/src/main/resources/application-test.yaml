@@ -1,0 +1,17 @@
+spring:
+  config:
+    activate:
+      on-profile: test
+
+server:
+  address: 127.0.0.1
+  port: 0
+
+app:
+  security:
+    public-endpoints-enabled: true
+
+logging:
+  level:
+    root: WARN
+    com.convoai.neuro: INFO
