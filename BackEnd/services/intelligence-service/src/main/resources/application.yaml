@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: intelligence-service
+  autoconfigure:
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+
+server:
+  address: ${INTELLIGENCE_BIND_ADDRESS:127.0.0.1}
+  port: ${INTELLIGENCE_SERVICE_PORT:8082}
+  shutdown: graceful
+
+app:
+  service-name: ${spring.application.name}
+  version: ${APP_VERSION:0.1.0-SNAPSHOT}
+  phase: '${APP_PHASE:01}'
+  security:
+    public-endpoints-enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: ${spring.application.name}
+    version: ${app.version}
+    phase: ${app.phase}
+
+logging:
+  level:
+    root: INFO
+    org.springframework.security: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [${spring.application.name}] %logger{36} - %msg%n"

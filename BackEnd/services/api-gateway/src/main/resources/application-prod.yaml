@@ -1,0 +1,17 @@
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+server:
+  address: ${GATEWAY_BIND_ADDRESS}
+  port: ${GATEWAY_PORT}
+
+app:
+  security:
+    public-endpoints-enabled: false
+
+logging:
+  level:
+    root: INFO
+    org.springframework.security: WARN
